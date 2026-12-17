@@ -1,0 +1,16 @@
+[project]
+name = "learn-graph"
+version = "0.2.0"
+description = "Interactive Knowledge Graph, Mastery Dashboard, and Learning Harness MCP App for Antigravity"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

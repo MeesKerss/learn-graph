@@ -1,0 +1,7 @@
+{
+  "name": "learn-graph",
+  "version": "0.2.0",
+  "description": "Interactive Knowledge Graph, curriculum mastery percentages, confidence calibration analytics, and structured Lesson/Practice/Field learning sessions.",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

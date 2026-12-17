@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "dashboard": {
+      "command": "cmd.exe",
+      "args": [
+        "/c",
+        "${PLUGIN_ROOT}/run-server.cmd",
+        "--data-dir",
+        "${PLUGIN_DATA}",
+        "--html-path",
+        "${PLUGIN_ROOT}/ui/dashboard.html"
+      ]
+    }
+  }
+}

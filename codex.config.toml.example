@@ -1,0 +1,21 @@
+# Paste into ~/.codex/config.toml to give Codex CLI the Learn Graph MCP tools
+# (log_attempt, upsert_proposition, get_learning_summary, open_dashboard).
+# Replace /path/to/learn-graph with the actual path where you cloned this repo.
+
+# --- Windows example ---
+[mcp_servers.learn-graph]
+command = "C:/path/to/learn-graph/.venv/Scripts/python.exe"
+args = [
+  "C:/path/to/learn-graph/server/main.py",
+  "--html-path",
+  "C:/path/to/learn-graph/ui/dashboard.html"
+]
+
+# --- macOS / Linux example ---
+# [mcp_servers.learn-graph]
+# command = "/path/to/learn-graph/.venv/bin/python"
+# args = [
+#   "/path/to/learn-graph/server/main.py",
+#   "--html-path",
+#   "/path/to/learn-graph/ui/dashboard.html"
+# ]

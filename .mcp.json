@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "learn-graph": {
+      "command": "cmd.exe",
+      "args": [
+        "/c",
+        "${CLAUDE_PLUGIN_ROOT}/run-server.cmd",
+        "--html-path",
+        "${CLAUDE_PLUGIN_ROOT}/ui/dashboard.html"
+      ]
+    }
+  }
+}

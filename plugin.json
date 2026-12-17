@@ -1,0 +1,15 @@
+{
+  "name": "learn-graph",
+  "displayName": "Learn Graph",
+  "version": "0.2.0",
+  "description": "Interactive Knowledge Graph, curriculum mastery percentages, confidence calibration analytics, and structured Lesson/Practice/Field learning sessions powered by a Python MCP App.",
+  "author": "MeesKerss",
+  "homepage": "https://github.com/MeesKerss/learn-graph",
+  "repository": "https://github.com/MeesKerss/learn-graph",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open my Learn Graph dashboard",
+    "Set up Learn Graph for this subject",
+    "Start a sprint lesson on my weakest strand"
+  ]
+}

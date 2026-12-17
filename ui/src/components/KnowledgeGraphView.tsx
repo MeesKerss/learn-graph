@@ -4,6 +4,7 @@ import type { DashboardState, GraphNode, StrandSummary } from "../types";
 interface KnowledgeGraphViewProps {
   state: DashboardState;
   initialStrandFilter: string | null;
+  initialSelectedSlug?: string | null;
   canMessage: boolean;
   onSendMessage: (text: string) => void;
 }
@@ -38,11 +39,12 @@ function shortLabel(slug: string): string {
 export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
   state,
   initialStrandFilter,
+  initialSelectedSlug,
   canMessage,
   onSendMessage,
 }) => {
   const [strandFilter, setStrandFilter] = useState<string>(initialStrandFilter || "all");
-  const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(initialSelectedSlug || null);
   const [zoom, setZoom] = useState<number>(1);
   const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const dragRef = useRef<{ active: boolean; x: number; y: number; px: number; py: number }>({

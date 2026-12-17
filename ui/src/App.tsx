@@ -29,6 +29,26 @@ function shortSubject(raw?: string): string {
   return idx > 0 ? raw.slice(0, idx) : raw;
 }
 
+function getInitialTab(): TabId {
+  try {
+    const t = new URLSearchParams(window.location.search).get("tab");
+    if (t === "overview" || t === "graph" || t === "calibration" || t === "sessions") {
+      return t;
+    }
+  } catch {
+    // ignore
+  }
+  return "overview";
+}
+
+function getInitialNode(): string | null {
+  try {
+    return new URLSearchParams(window.location.search).get("node");
+  } catch {
+    return null;
+  }
+}
+
 export const App: React.FC = () => {
   const isWebMode = detectWebMode();
   const appRef = useRef<McpApp | null>(null);
@@ -36,8 +56,9 @@ export const App: React.FC = () => {
   const [canMessage, setCanMessage] = useState(isWebMode);
   const [state, setState] = useState<DashboardState | null>(null);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<TabId>("overview");
+  const [activeTab, setActiveTab] = useState<TabId>(getInitialTab);
   const [graphStrandFilter, setGraphStrandFilter] = useState<string | null>(null);
+  const initialSelectedNode = getInitialNode();
   const [showAddWs, setShowAddWs] = useState(false);
   const [newWsPath, setNewWsPath] = useState("");
   const [busyReview, setBusyReview] = useState(false);
@@ -470,6 +491,7 @@ export const App: React.FC = () => {
                 key={graphStrandFilter || "all"}
                 state={state}
                 initialStrandFilter={graphStrandFilter}
+                initialSelectedSlug={initialSelectedNode}
                 canMessage={canMessage}
                 onSendMessage={handleSendMessage}
               />

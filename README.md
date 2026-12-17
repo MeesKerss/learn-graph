@@ -4,6 +4,54 @@ An interactive **Knowledge Graph**, **Curriculum Mastery Dashboard**, **Confiden
 
 Works with **Antigravity** (native MCP App side pane and sidebar), **Claude Code**, **Codex CLI**, and any browser via `--web` mode. A prebuilt single-file UI (`ui/dashboard.html`) is included so Python-only users do not need Node.js to run it.
 
+---
+
+## Dashboard Preview (`examples/demo-course`)
+
+### Overview & Curriculum Mastery
+Track overall mastery %, optional projected exam grade against your pass line, Brier confidence calibration %, retention freshness, and per-strand segmented progress cards with 1-click **Learn** / **Practice** / **Graph** actions.
+
+![Overview & Curriculum Mastery](docs/screenshots/overview.png)
+
+### Interactive Knowledge Graph
+Explore every proposition as a zoomable, pannable prerequisite DAG grouped by strand. Click any node to inspect its definition, source citation, prerequisite links, attempt history, and open misconceptions.
+
+![Interactive Knowledge Graph](docs/screenshots/knowledge-graph.png)
+
+### Confidence Calibration & Misconception Tracker
+Compare predicted confidence % against actual accuracy across 5 buckets, spot overconfident traps versus honest gaps, and launch targeted repairs on open misconceptions and due retests.
+
+![Confidence Calibration and Gaps](docs/screenshots/calibration.png)
+
+---
+
+## The Skill in Action
+
+Learn Graph pairs the visual dashboard with two structured learning skills (`learn-graph-setup` and `learn-graph-session`). Every session follows a disciplined loop: **probe your edge -> approve a minimal plan -> predict, teach, check one step at a time -> log live to the dashboard**.
+
+### 1. Start a subject (`learn-graph-setup`)
+> **You:** `set up learn graph for Algorithms & Data Structures`
+>
+> **Agent:** Reads your local slides/notes, drafts `learn/curriculum.md` with strands (plus optional `[weight: X]` and `[target: N]` tags), creates `learn/graph/`, `learn/sessions/`, `learn/ledger.jsonl`, and opens the live **Learn Graph** dashboard in the side pane.
+
+### 2. Run a Lesson (`learn-graph-session`)
+> **You:** `learn graphs-shortest-paths`
+>
+> **Agent:** Opens with a quick probe, presents a Mermaid `graph TD` plan map for approval, and teaches one step at a time with 1-line concrete examples:
+>
+> **Check**
+> Does Dijkstra's algorithm always find shortest paths on a directed acyclic graph (DAG) that contains negative edge weights (and no negative cycles)? Reply as `answer / confidence % / thinking`.
+>
+> **You:** `yes because there are no negative cycles / 85% / negative cycles are the only thing that makes paths loop infinitely`
+>
+> **Agent:** Calls `log_attempt` (updating the dashboard live: `p-dijkstra-nonnegative` turns red as an **85% high-confidence misconception**, drops the strand score, and queues a fresh-surface retest). Repairs immediately with a 3-node triangle counterexample (`A -> B (2)`, `A -> C (3)`, `C -> B (-5)`), where Dijkstra locks in `B = 2` before ever exploring `C -> B`.
+
+### 3. Targeted Practice & Review Sheets
+- Click **Repair Now** or **Run Retests** directly in the dashboard (sends `practice p-dijkstra-nonnegative` into Antigravity chat, or copies the prompt to your clipboard in `--web` mode for Claude Code / Codex).
+- Click **Review Sheet** (or say `generate my review sheet`) to compile all mapped propositions, open misconceptions, and personal study notes into `learn/review-sheet.md`.
+
+---
+
 ## Try the Demo in 10 Seconds
 
 Clone the repo and launch `--web` against the bundled `examples/demo-course` workspace (Python 3.11+ only, no Node required):
@@ -20,20 +68,7 @@ python -m venv .venv
 .venv/bin/python server/main.py --web --default-workspace examples/demo-course
 ```
 
-Your browser opens at `http://127.0.0.1:8765` with a populated Knowledge Graph, strand progress bars, calibration buckets, open misconceptions, and clickable session logs.
-
----
-
-## Features
-
-- **Single source of truth:** Reads directly from `learn/curriculum.md`, `learn/graph/*.md`, `learn/ledger.jsonl`, `learn/frontier.md`, and `learn/sessions/*.md`. No separate database required.
-- **4 Dashboard Views:**
-  1. **Overview:** Overall mastery %, optional projected exam grade, calibration %, retention freshness %, and per-strand segmented progress cards.
-  2. **Knowledge Graph:** Zoomable, pannable SVG DAG of propositions grouped by strand with prerequisite arrows (`follows` / `supports`), color-coded mastery %, and a clickable node inspector.
-  3. **Calibration & Gaps:** Brier calibration %, predicted confidence vs actual accuracy buckets, 4-quadrant breakdown, open misconceptions list, and retest watchlist.
-  4. **Sessions:** Daily activity chart, clickable session logs, and a 1-click `learn/review-sheet.md` generator.
-- **Structured MCP Tools:** `open_dashboard`, `log_attempt`, `upsert_proposition`, and `get_learning_summary`.
-- **Upgraded Learning Skills:** `learn-graph-setup` and `learn-graph-session` with `deep` / `sprint` / `cram` pacing modes and 1-line concrete examples by default.
+Your browser opens at `http://127.0.0.1:8765` with the exact demo workspace shown in the screenshots above.
 
 ---
 

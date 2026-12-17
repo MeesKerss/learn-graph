@@ -28,7 +28,7 @@ def test_parse_and_score_demo_workspace() -> None:
     assert len(ws.nodes) == 9
     assert len(ws.ledger) == 12
 
-    state = compute_dashboard_state(ws, today=date(2026, 12, 8))
+    state = compute_dashboard_state(ws, today=date(2026, 12, 17))
     ov = state["overview"]
     assert 0 <= ov["overall_mastery_pct"] <= 100
     assert ov["calibration_pct"] is not None
@@ -46,8 +46,8 @@ def test_parse_and_score_demo_workspace() -> None:
 
 def test_retention_decay_over_time() -> None:
     ws = parse_workspace(DEMO_WORKSPACE)
-    day0 = compute_dashboard_state(ws, today=date(2026, 12, 8))
-    day7 = compute_dashboard_state(ws, today=date(2026, 12, 15))
+    day0 = compute_dashboard_state(ws, today=date(2026, 12, 17))
+    day7 = compute_dashboard_state(ws, today=date(2026, 12, 24))
     assert day7["overview"]["overall_mastery_pct"] < day0["overview"]["overall_mastery_pct"]
     assert day7["overview"]["avg_freshness_pct"] < day0["overview"]["avg_freshness_pct"]
 
